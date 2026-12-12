@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Accountable mockup 3, Hero</title>
+  <link rel="stylesheet" href="brand.css">
+  <style>
+    
+.greet-row { display: flex; justify-content: space-between; align-items: flex-end; }
+.hero { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 16px; }
+.side { display: flex; flex-direction: column; gap: 16px; }
+.stats.two { grid-template-columns: 1fr 1fr; }
+.funnel.big .track, .funnel.big .bar { height: 16px; }
+.funnel.big .funnel-row { margin-bottom: 18px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.head-metrics { display: flex; gap: 24px; }
+.head-num { font-size: 16px; margin-top: 2px; }
+.page-head { align-items: flex-end; }
+
+  </style>
+</head>
+<body>
+  <!-- The funnel is the large panel. Figures and follow-ups sit beside it. Pipeline totals sit in the header so the columns can be taller. -->
+  <div class="screen dash"><nav class="nav"><div class="brand">Accountable</div><div class="item active"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Dashboard</span></div><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v10M18 4v13"/></svg><span>Pipeline</span></div><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Deals</span></div><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.4-3 2.8-5 5.5-5s5.1 2 5.5 5"/><circle cx="17" cy="9" r="2.2"/><path d="M16.2 14.2c2 .5 3.3 2 3.6 4.3"/></svg><span>Contacts</span></div><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01"/></svg><span>Organizations</span></div></nav><main class="main stack"><header class="greet greet-row">
+          <h1>Good evening</h1>
+          <div class="date">Saturday 2026-12-12</div>
+        </header>
+<div class="hero"><section class="panel funnel big"><h2>Pipeline by stage</h2><div class="funnel-row">
+              <div><div class="name">New</div><div class="meta">5 deals</div></div>
+              <div class="track"><div class="bar" style="width:100%;background:#06D6A0"></div></div>
+              <div class="figs"><div class="mono">$140,000</div><div class="meta">exp. $14,000</div></div>
+            </div><div class="funnel-row">
+              <div><div class="name">Qualified</div><div class="meta">4 deals</div></div>
+              <div class="track"><div class="bar" style="width:68.6%;background:#FFC145"></div></div>
+              <div class="figs"><div class="mono">$96,000</div><div class="meta">exp. $28,800</div></div>
+            </div><div class="funnel-row">
+              <div><div class="name">Proposal</div><div class="meta">4 deals</div></div>
+              <div class="track"><div class="bar" style="width:78.6%;background:#F78C6B"></div></div>
+              <div class="figs"><div class="mono">$110,000</div><div class="meta">exp. $60,000</div></div>
+            </div><div class="funnel-row">
+              <div><div class="name">Negotiation</div><div class="meta">3 deals</div></div>
+              <div class="track"><div class="bar" style="width:52.9%;background:#118AB2"></div></div>
+              <div class="figs"><div class="mono">$74,000</div><div class="meta">exp. $51,800</div></div>
+            </div></section><div class="side"><section class="stats two"><article class="stat"><div class="label">Revenue won</div><div class="value">$186,000</div><p class="hint">Last 12 months</p></article><article class="stat"><div class="label">Deals won</div><div class="value">9</div><p class="hint">Last 12 months</p></article><article class="stat"><div class="label">Open pipeline</div><div class="value">$420,000</div><p class="hint">16 open deals</p></article><article class="stat"><div class="label">Expected revenue</div><div class="value">$154,600</div><p class="hint">Value times probability</p></article></section><section class="panel follow">
+      <h2>Follow-ups</h2>
+      <div class="group overdue">Overdue</div>
+      <div class="row"><div class="box" aria-hidden="true"></div><div>
+                  <div>Chase the signed order</div>
+                  <div class="when"><span class="who">Northwind Logistics</span> <span class="late">6 days</span></div>
+                </div></div><div class="row"><div class="box" aria-hidden="true"></div><div>
+                  <div>Send the revised scope</div>
+                  <div class="when"><span class="who">Fieldnote</span> <span class="late">2 days</span></div>
+                </div></div>
+      <div class="group">Next 14 days</div>
+      <div class="row"><div class="box" aria-hidden="true"></div><div>
+                  <div>Confirm the start date</div>
+                  <div class="when"><span class="who">Harbor Clinic</span> <span class="">Today</span></div>
+                </div></div><div class="row"><div class="box" aria-hidden="true"></div><div>
+                  <div>Book the workshop</div>
+                  <div class="when"><span class="who">Brightline Studio</span> <span class="">2026-12-16</span></div>
+                </div></div><div class="row"><div class="box" aria-hidden="true"></div><div>
+                  <div>Follow up on the retainer</div>
+                  <div class="when"><span class="who">Kiln & Co</span> <span class="">2026-12-20</span></div>
+                </div></div>
+    </section></div></div>
+<div class="two"><section class="panel chart"><h2>Revenue won by month</h2><svg viewBox="0 0 640 188" role="img" aria-label="Revenue won by month, last 12 months"><line x1="46" y1="160.0" x2="632" y2="160.0" stroke="#E1E8EA" stroke-width="1"/><text x="38" y="163.0" text-anchor="end" fill="#4F6D77" font-size="11" font-family="JetBrains Mono, monospace">$0</text><line x1="46" y1="111.3" x2="632" y2="111.3" stroke="#E1E8EA" stroke-width="1"/><text x="38" y="114.3" text-anchor="end" fill="#4F6D77" font-size="11" font-family="JetBrains Mono, monospace">$10k</text><line x1="46" y1="62.7" x2="632" y2="62.7" stroke="#E1E8EA" stroke-width="1"/><text x="38" y="65.7" text-anchor="end" fill="#4F6D77" font-size="11" font-family="JetBrains Mono, monospace">$20k</text><line x1="46" y1="14.0" x2="632" y2="14.0" stroke="#E1E8EA" stroke-width="1"/><text x="38" y="17.0" text-anchor="end" fill="#4F6D77" font-size="11" font-family="JetBrains Mono, monospace">$30k</text><rect x="46" y="14" width="586.0" height="146.0" rx="8" fill="#06D6A0" fill-opacity="0.12"/><polyline points="46.0,52.9 99.3,160.0 152.5,72.4 205.8,43.2 259.1,160.0 312.4,82.1 365.6,23.7 418.9,62.7 472.2,67.5 525.5,87.0 578.7,160.0 632.0,43.2" fill="none" stroke="#05775A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46.0" cy="52.9" r="3" fill="#05775A"/><circle cx="99.3" cy="160.0" r="3" fill="#05775A"/><circle cx="152.5" cy="72.4" r="3" fill="#05775A"/><circle cx="205.8" cy="43.2" r="3" fill="#05775A"/><circle cx="259.1" cy="160.0" r="3" fill="#05775A"/><circle cx="312.4" cy="82.1" r="3" fill="#05775A"/><circle cx="365.6" cy="23.7" r="3" fill="#05775A"/><circle cx="418.9" cy="62.7" r="3" fill="#05775A"/><circle cx="472.2" cy="67.5" r="3" fill="#05775A"/><circle cx="525.5" cy="87.0" r="3" fill="#05775A"/><circle cx="578.7" cy="160.0" r="3" fill="#05775A"/><circle cx="632.0" cy="43.2" r="3" fill="#05775A"/><text x="46.0" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Jan</text><text x="99.3" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Feb</text><text x="152.5" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Mar</text><text x="205.8" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Apr</text><text x="259.1" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">May</text><text x="312.4" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Jun</text><text x="365.6" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Jul</text><text x="418.9" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Aug</text><text x="472.2" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Sep</text><text x="525.5" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Oct</text><text x="578.7" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Nov</text><text x="632.0" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Dec</text></svg></section><section class="panel chart"><h2>Deals won by month</h2><svg viewBox="0 0 640 188" role="img" aria-label="Deals won by month, last 12 months"><line x1="46" y1="160.0" x2="632" y2="160.0" stroke="#E1E8EA" stroke-width="1"/><text x="38" y="163.0" text-anchor="end" fill="#4F6D77" font-size="11" font-family="JetBrains Mono, monospace">0</text><line x1="46" y1="14.0" x2="632" y2="14.0" stroke="#E1E8EA" stroke-width="1"/><text x="38" y="17.0" text-anchor="end" fill="#4F6D77" font-size="11" font-family="JetBrains Mono, monospace">1</text><rect x="38.0" y="14.0" width="16" height="146.0" rx="3" fill="#073B4C"/><rect x="144.5" y="14.0" width="16" height="146.0" rx="3" fill="#073B4C"/><rect x="197.8" y="14.0" width="16" height="146.0" rx="3" fill="#073B4C"/><rect x="304.4" y="14.0" width="16" height="146.0" rx="3" fill="#073B4C"/><rect x="357.6" y="14.0" width="16" height="146.0" rx="3" fill="#073B4C"/><rect x="410.9" y="14.0" width="16" height="146.0" rx="3" fill="#073B4C"/><rect x="464.2" y="14.0" width="16" height="146.0" rx="3" fill="#073B4C"/><rect x="517.5" y="14.0" width="16" height="146.0" rx="3" fill="#073B4C"/><rect x="624.0" y="14.0" width="16" height="146.0" rx="3" fill="#073B4C"/><text x="46.0" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Jan</text><text x="99.3" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Feb</text><text x="152.5" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Mar</text><text x="205.8" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Apr</text><text x="259.1" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">May</text><text x="312.4" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Jun</text><text x="365.6" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Jul</text><text x="418.9" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Aug</text><text x="472.2" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Sep</text><text x="525.5" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Oct</text><text x="578.7" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Nov</text><text x="632.0" y="176.0" text-anchor="middle" fill="#4F6D77" font-size="11" font-family="Instrument Sans, sans-serif">Dec</text></svg></section></div>
+<section class="panel activity"><h2>Recent activity</h2><div class="row"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/></svg></div><div>
+              <div>Sent the proposal</div>
+              <div class="when"><span class="who">Northwind Logistics</span> 2026-12-11 16:40</div>
+            </div></div><div class="row"><div class="icon move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div>
+              <div>Moved from Proposal to Negotiation</div>
+              <div class="when"><span class="who">Kiln monitoring</span> 2026-12-11 11:05</div>
+            </div></div><div class="row"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h3l1.5 4-2 1.2a11 11 0 0 0 5.3 5.3L17 11.5 21 13v3a2 2 0 0 1-2.2 2A16 16 0 0 1 6 5.2 2 2 0 0 1 8 3z"/></svg></div><div>
+              <div>Talked through the timeline</div>
+              <div class="when"><span class="who">Priya Shah</span> 2026-12-10 15:20</div>
+            </div></div><div class="row"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></div><div>
+              <div>Shared the quote</div>
+              <div class="when"><span class="who">Fieldnote</span> 2026-12-10 09:12</div>
+            </div></div><div class="row"><div class="icon move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div>
+              <div>Moved from Qualified to Proposal</div>
+              <div class="when"><span class="who">Harbor Clinic</span> 2026-12-09 17:45</div>
+            </div></div></section></main></div>
+  <div class="screen pipe"><nav class="nav"><div class="brand">Accountable</div><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Dashboard</span></div><div class="item active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v10M18 4v13"/></svg><span>Pipeline</span></div><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Deals</span></div><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.4-3 2.8-5 5.5-5s5.1 2 5.5 5"/><circle cx="17" cy="9" r="2.2"/><path d="M16.2 14.2c2 .5 3.3 2 3.6 4.3"/></svg><span>Contacts</span></div><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01"/></svg><span>Organizations</span></div></nav><main class="main"><header class="page-head">
+      <h1>Pipeline</h1>
+      <span class="chip">16 open</span>
+      <div class="head-metrics">
+          <div><div class="k">Open pipeline</div><div class="mono head-num">$420,000</div></div>
+          <div><div class="k">Expected revenue</div><div class="mono head-num">$154,600</div></div>
+          <div><div class="k">Running late</div><div class="mono head-num late">3</div></div>
+        </div>
+      <div class="search">Search deals</div>
+      <div class="btn">New deal</div>
+    </header>
+<div class="board"><section class="column">
+          <div class="col-top"><span class="pill new">New</span><span class="count">5</span><span class="plus" aria-label="New deal in New">+</span></div>
+          <div class="col-money"><div class="mono">$140,000</div><div class="meta">exp. $14,000</div></div>
+          <div class="cards"><article class="card">
+      <div class="card-name">Warehouse rollout</div>
+      <div class="card-org">Northwind Logistics</div>
+      <div class="card-meta"><span class="mono">$32,000</span><span class="mono">10%</span><span class="mono dim">2026-12-18</span></div>
+    </article><article class="card">
+      <div class="card-name">Onboarding sprint</div>
+      <div class="card-org">Kiln & Co</div>
+      <div class="card-meta"><span class="mono">$28,000</span><span class="mono">10%</span><span class="mono dim">2026-12-22</span></div>
+    </article><article class="card">
+      <div class="card-name">Site survey</div>
+      <div class="card-org">Harbor Clinic</div>
+      <div class="card-meta"><span class="mono">$24,000</span><span class="mono">10%</span><span class="late">Late, 4 days</span></div>
+    </article><article class="card">
+      <div class="card-name">Process map</div>
+      <div class="card-org">Lumen Freight</div>
+      <div class="card-meta"><span class="mono">$30,000</span><span class="mono">10%</span><span class="mono dim">2027-01-09</span></div>
+    </article><article class="card">
+      <div class="card-name">Discovery week</div>
+      <div class="card-org">Plover Health</div>
+      <div class="card-meta"><span class="mono">$26,000</span><span class="mono">10%</span><span class="mono dim">2026-12-30</span></div>
+    </article></div>
+        </section><section class="column">
+          <div class="col-top"><span class="pill qualified">Qualified</span><span class="count">4</span><span class="plus" aria-label="New deal in Qualified">+</span></div>
+          <div class="col-money"><div class="mono">$96,000</div><div class="meta">exp. $28,800</div></div>
+          <div class="cards"><article class="card">
+      <div class="card-name">Quarterly retainer</div>
+      <div class="card-org">Brightline Studio</div>
+      <div class="card-meta"><span class="mono">$36,000</span><span class="mono">30%</span><span class="mono dim">2026-12-20</span></div>
+    </article><article class="card">
+      <div class="card-name">Ops review</div>
+      <div class="card-org">Fieldnote</div>
+      <div class="card-meta"><span class="mono">$28,000</span><span class="mono">30%</span><span class="late">Late, 14 days</span></div>
+    </article><article class="card">
+      <div class="card-name">Training series</div>
+      <div class="card-org">Marlow & Pine</div>
+      <div class="card-meta"><span class="mono">$18,000</span><span class="mono">30%</span><span class="mono dim">2027-01-15</span></div>
+    </article><article class="card">
+      <div class="card-name">Vendor cleanup</div>
+      <div class="card-org">Sable Grid</div>
+      <div class="card-meta"><span class="mono">$14,000</span><span class="mono">30%</span><span class="mono dim">2026-12-28</span></div>
+    </article></div>
+        </section><section class="column">
+          <div class="col-top"><span class="pill proposal">Proposal</span><span class="count">4</span><span class="plus" aria-label="New deal in Proposal">+</span></div>
+          <div class="col-money"><div class="mono">$110,000</div><div class="meta">exp. $60,000</div></div>
+          <div class="cards"><article class="card">
+      <div class="card-name">Annual program</div>
+      <div class="card-org">Northwind Logistics</div>
+      <div class="card-meta"><span class="mono">$40,000</span><span class="mono">50%</span><span class="mono dim">2027-01-20</span></div>
+    </article><article class="card">
+      <div class="card-name">Control room</div>
+      <div class="card-org">Kiln & Co</div>
+      <div class="card-meta"><span class="mono">$30,000</span><span class="mono">50%</span><span class="late">Late, 10 days</span></div>
+    </article><article class="card">
+      <div class="card-name">Expansion support</div>
+      <div class="card-org">Harbor Clinic</div>
+      <div class="card-meta"><span class="mono">$25,000</span><span class="mono hand">70%</span><span class="hand">Set by hand</span><span class="mono dim">2026-12-19</span></div>
+    </article><article class="card">
+      <div class="card-name">Handover plan</div>
+      <div class="card-org">Fieldnote</div>
+      <div class="card-meta"><span class="mono">$15,000</span><span class="mono">50%</span><span class="mono dim">2027-02-02</span></div>
+    </article></div>
+        </section><section class="column">
+          <div class="col-top"><span class="pill negotiation">Negotiation</span><span class="count">3</span><span class="plus" aria-label="New deal in Negotiation">+</span></div>
+          <div class="col-money"><div class="mono">$74,000</div><div class="meta">exp. $51,800</div></div>
+          <div class="cards"><article class="card">
+      <div class="card-name">Kiln monitoring</div>
+      <div class="card-org">Kiln & Co</div>
+      <div class="card-meta"><span class="mono">$32,000</span><span class="mono">70%</span><span class="mono dim">2026-12-16</span></div>
+    </article><article class="card">
+      <div class="card-name">Clinic rollout</div>
+      <div class="card-org">Harbor Clinic</div>
+      <div class="card-meta"><span class="mono">$24,000</span><span class="mono">70%</span><span class="mono dim">2026-12-18</span></div>
+    </article><article class="card">
+      <div class="card-name">Studio retainer</div>
+      <div class="card-org">Brightline Studio</div>
+      <div class="card-meta"><span class="mono">$18,000</span><span class="mono">70%</span><span class="mono dim">2027-01-06</span></div>
+    </article></div>
+        </section><section class="column">
+          <div class="col-top"><span class="pill won">Won</span><span class="count">9</span><span class="plus" aria-label="New deal in Won">+</span></div>
+          <div class="col-money"><div class="mono">$186,000</div><div class="meta">exp. $186,000</div></div>
+          <div class="cards"><article class="card">
+      <div class="card-name">January audit</div>
+      <div class="card-meta"><span class="mono">$22,000</span><span class="mono dim">2026-01-20</span></div>
+    </article><article class="card">
+      <div class="card-name">March workshop</div>
+      <div class="card-meta"><span class="mono">$18,000</span><span class="mono dim">2026-03-12</span></div>
+    </article><article class="card">
+      <div class="card-name">April retainer</div>
+      <div class="card-meta"><span class="mono">$24,000</span><span class="mono dim">2026-04-08</span></div>
+    </article><article class="card">
+      <div class="card-name">June sprint</div>
+      <div class="card-meta"><span class="mono">$16,000</span><span class="mono dim">2026-06-18</span></div>
+    </article><article class="card">
+      <div class="card-name">July program</div>
+      <div class="card-meta"><span class="mono">$28,000</span><span class="mono dim">2026-07-22</span></div>
+    </article><article class="card">
+      <div class="card-name">August review</div>
+      <div class="card-meta"><span class="mono">$20,000</span><span class="mono dim">2026-08-14</span></div>
+    </article><article class="card">
+      <div class="card-name">September plan</div>
+      <div class="card-meta"><span class="mono">$19,000</span><span class="mono dim">2026-09-09</span></div>
+    </article><article class="card">
+      <div class="card-name">October cleanup</div>
+      <div class="card-meta"><span class="mono">$15,000</span><span class="mono dim">2026-10-16</span></div>
+    </article><article class="card">
+      <div class="card-name">December start</div>
+      <div class="card-meta"><span class="mono">$24,000</span><span class="mono dim">2026-12-04</span></div>
+    </article></div>
+        </section><section class="column">
+          <div class="col-top"><span class="pill lost">Lost</span><span class="count">4</span><span class="plus" aria-label="New deal in Lost">+</span></div>
+          <div class="col-money"><div class="mono">$48,000</div><div class="meta">exp. $0</div></div>
+          <div class="cards"><article class="card">
+      <div class="card-name">Warehouse bid</div>
+      <div class="card-meta"><span class="mono">$18,000</span><span class="mono dim">2026-05-11</span></div>
+    </article><article class="card">
+      <div class="card-name">Summer pilot</div>
+      <div class="card-meta"><span class="mono">$12,000</span><span class="mono dim">2026-08-02</span></div>
+    </article><article class="card">
+      <div class="card-name">Archive move</div>
+      <div class="card-meta"><span class="mono">$8,000</span><span class="mono dim">2026-02-19</span></div>
+    </article><article class="card">
+      <div class="card-name">Night shift study</div>
+      <div class="card-meta"><span class="mono">$10,000</span><span class="mono dim">2026-11-03</span></div>
+    </article></div>
+        </section></div></main></div>
+</body>
+</html>

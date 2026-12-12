@@ -1,6 +1,10 @@
 # Spec: the Accountable MVP
 
-This is the requirements and design for the MVP in `docs/intent.md`. The look follows the brand: Instrument Sans for text, Instrument Serif for a rare accent, JetBrains Mono for figures, the Sea Green / Marigold / Coral / Cerulean / Raspberry palette, light surfaces, and plain labels. Three mockups of the dashboard and pipeline will come next. They may change arrangement and spacing. They keep the figures, the behavior, and the brand tokens in this spec.
+This is the requirements and design for the MVP in `docs/intent.md`. The look follows the brand: Instrument Sans for text, Instrument Serif for a rare accent, JetBrains Mono for figures, the Sea Green / Marigold / Coral / Cerulean / Raspberry palette, light surfaces, and plain labels.
+
+## Chosen look
+
+Mockup 2, the Rail, in `docs/mockups/2-rail.png` (source `docs/mockups/2-rail.html`). The dashboard keeps follow-ups and recent activity in a column on the right, with the two charts side by side and the funnel beneath them. The pipeline summary adds a bar of how open value is split across the four open stages, and the Won and Lost columns are narrower than the open stages. Sections 2.3 and 2.4 follow that screenshot.
 
 ## Decisions
 
@@ -270,60 +274,59 @@ A left navigation column, 220px, white, with no outline. There is no top bar.
 
 ### 2.3 Dashboard
 
+As in `docs/mockups/2-rail.png`. The screen is composed for 1440×900.
+
 ```
 Accountable
-Dashboard     Thursday 2026-12-12
+Dashboard     Saturday 2026-12-12
               Good evening
 
-Revenue won          Deals won         Open pipeline        Expected revenue
-$186,000             9                 $420,000             $168,400
-last 12 months       last 12 months    16 open deals        value × probability
+Revenue won     Deals won      Open pipeline     Expected revenue
+$186,000        9              $420,000          $154,600
+last 12 months  last 12 months 16 open deals    value × probability
 
-[ Revenue won by month — line chart                              ]
-[ Deals won by month — bar chart                                 ]
-
-Pipeline by stage
-New            ████████████████████          $140,000    exp. $14,000
-Qualified      ██████████████                $96,000     exp. $28,800
-Proposal       ██████████                    $110,000    exp. $55,000
-Negotiation    ██████                        $74,000     exp. $51,800
-
-Follow-ups                         Recent activity
-Overdue                            Note   Sent the proposal     Northwind   2026-12-11 16:40
-  [ ] Chase the signed order       Moved  Proposal → Negotiation Kiln        2026-12-11 11:05
-Upcoming
-  [ ] Today  Confirm the start date
+[ Revenue won by month ]  [ Deals won by month ]   Follow-ups
+                                                     Overdue
+[ Pipeline by stage                            ]     [ ] Chase the signed order
+  New          ████████████  $140,000                Next 14 days
+  Qualified    ████████      $96,000                 [ ] Today  Confirm the start
+  Proposal     ██████████    $110,000               Recent activity
+  Negotiation  ██████        $74,000                 Sent the proposal
 ```
 
 - The date is small JetBrains Mono. The greeting is Instrument Serif, about 36px: "Good morning" before 12:00, "Good afternoon" before 18:00, "Good evening" after that, using the computer's local time.
-- Four figure panels in one row. The two won figures cover the last 12 months. The two open figures are as of today and do not follow the chart range.
-- The line chart and the bar chart each sit in their own panel. Axis money may shorten to `$150k`. Everywhere else, money is written in full.
-- The funnel is a panel titled "Pipeline by stage". Bar width is that stage's value as a share of the largest open stage. The right side shows value and expected revenue.
-- Follow-ups and recent activity sit under the charts, two panels side by side. On a narrow laptop they stack.
+- Four figure panels in one row. The two won figures cover the last 12 months. The two open figures are as of today and do not follow the chart range. With the sample shape used in the mockup, expected revenue is $154,600: New $14,000, Qualified $28,800, Proposal $60,000 (one deal set by hand at 70%), Negotiation $51,800.
+- Below the figures, the page splits into a wide column and a rail, about 2:1. The wide column has the line chart and the bar chart side by side, then the funnel. The rail has Follow-ups, then Recent activity.
+- The line chart and the bar chart each sit in their own panel. The revenue line is Sea Green text on a flat Sea Green tint. The deal bars are Midnight. Axis money may shorten to `$30k`. Everywhere else, money is written in full.
+- The funnel is a panel titled "Pipeline by stage". Bar width is that stage's value as a share of the largest open stage, in the stage colors (Negotiation uses Cerulean `#118AB2`, since the bar has no small white text). The right side shows value and expected revenue.
+- On a narrower laptop the rail stacks under the charts.
 - An overdue group is labeled "Overdue" in raspberry text. Upcoming is labeled "Next 14 days". Each row has a checkbox, the description, and a link to the contact or deal. Checking the box marks it done and the row leaves the list.
-- Recent activity rows: a type icon, the description or "Moved from X to Y", a link to the record, and the date and time.
+- Recent activity rows: a type icon, the description or "Moved from X to Y", a link to the record, and the date and time. A stage-change icon sits on a flat Sea Green tint.
 
 ### 2.4 Pipeline
 
+As in `docs/mockups/2-rail.png`.
+
 ```
 Pipeline          16 open                          [Search]  [New deal]
-Open pipeline $420,000     Expected revenue $168,400     3 late
+Open pipeline $420,000     Expected revenue $154,600     3 late
+[ New 33% | Qualified 23% | Proposal 26% | Negotiation 18% ]
 
-New  5            Qualified  4       Proposal  4        Negotiation  3     Won  9          Lost  4
-$140,000          $96,000             $110,000          $74,000             $186,000        $48,000
-exp. $14,000      exp. $28,800        exp. $55,000      exp. $51,800        exp. $186,000   exp. $0
-[+ ]              [+ ]                [+ ]              [+ ]                [+ ]            [+ ]
+New  5         Qualified  4    Proposal  4     Negotiation  3    Won  9        Lost  4
+$140,000       $96,000          $110,000       $74,000            $186,000      $48,000
+exp. $14,000   exp. $28,800     exp. $60,000   exp. $51,800       exp. $186,000 exp. $0
+[+ ]           [+ ]             [+ ]           [+ ]               [+ ]          [+ ]
 
-[ card ]          [ card ]            [ card ]          [ card ]            [ card ]        [ card ]
+[ card ]       [ card ]         [ card ]       [ card ]           [ card ]      [ card ]
 ```
 
-- The summary counts open deals only. Column headers still show that column's own value and expected revenue, including Won (equal to its value) and Lost (expected revenue $0).
+- The summary counts open deals only. Under the three figures, a flat bar shows each open stage's share of open value, in stage order: Sea Green, Marigold, Coral, Cerulean. A short legend names the shares (about 33%, 23%, 26%, and 18% with the sample values). Column headers still show that column's own value and expected revenue, including Won (equal to its value) and Lost (expected revenue $0).
 - Search filters cards by deal name, organization, or main contact. Totals do not change while searching. A line under the summary reads "Showing 3 of 32 deals. Totals include every deal."
-- Six columns share the width. Won and Lost may be slightly narrower. Below 1280px the board scrolls sideways. While a card is dragged near the left or right edge, the board scrolls.
-- Each column is a white panel. The stage name is a pill in the stage color. A "+" on the header opens the new-deal form at that stage.
+- Six columns share the width. The four open stages are equal. Won is narrower, and Lost is narrower still, about 1.2 : 1.2 : 1.2 : 1.2 : 0.82 : 0.7. Below 1280px the board scrolls sideways. While a card is dragged near the left or right edge, the board scrolls.
+- Each column is a soft grey well (`#E4ECEE`), rounded, with no outline. The stage name is a pill in the stage color. A "+" on the header opens the new-deal form at that stage.
 - Each column scrolls on its own. The page itself does not grow with the longest column.
-- Cards are white, with no colored edge.
-  - Open deal: name, organization, then one row with value, probability, and close date. "Set by hand" uses marigold text. "Late · 5 days" uses raspberry text.
+- Cards are white, with no colored edge and no shadow until one is dragged. The grey well is what separates them.
+  - Open deal: name, organization, then one row with value, probability, and close date. "Set by hand" uses marigold text. "Late, 4 days" uses raspberry text.
   - Won or lost: name, value, and close date.
   - A long name ends with an ellipsis. Clicking the card opens the deal.
 - While dragging, a gap shows where the card will land. Totals update when it is dropped. If the save fails, the card returns and a message says why.
