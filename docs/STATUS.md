@@ -1,1 +1,1 @@
-The project has not yet started.
+Intent is agreed. The MVP is a local sales CRM for a solo founder selling B2B services. See `docs/intent.md`. Build has not started.
