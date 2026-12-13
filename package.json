@@ -1,0 +1,22 @@
+{
+  "name": "accountable",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "postinstall": "uv sync",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev:api\" \"npm run dev:web -- --open /\"",
+    "dev:api": "uv run uvicorn backend.main:app --reload --host 127.0.0.1 --port ${ACCOUNTABLE_API_PORT:-8000}",
+    "dev:web": "npm run dev -w frontend",
+    "seed": "uv run python -m backend.seed",
+    "test": "npm run test:api && npm run test:unit && npm run test:e2e",
+    "test:api": "uv run pytest",
+    "test:unit": "npm run test -w frontend",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "concurrently": "^9.2.1"
+  }
+}

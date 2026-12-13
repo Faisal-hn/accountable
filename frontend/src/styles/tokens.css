@@ -1,0 +1,86 @@
+:root {
+  /* Surfaces */
+  --color-page: #f0f4f5;
+  --color-panel: #ffffff;
+  --color-well: #e4ecee;
+
+  /* Ink */
+  --color-ink: #073b4c;
+  --color-muted: #4f6d77;
+
+  /* Brand fills */
+  --color-sea: #06d6a0;
+  --color-sea-text: #05775a;
+  --color-marigold: #ffc145;
+  --color-marigold-text: #8a5d00;
+  --color-coral: #f78c6b;
+  --color-coral-text: #9a4a2e;
+  --color-cerulean: #118ab2;
+  --color-cerulean-text: #0b6e8f;
+  --color-raspberry: #ef476f;
+  --color-raspberry-text: #c42850;
+  --color-mist: #cdd8db;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radii */
+  --radius-panel: 12px;
+  --radius-card: 8px;
+  --radius-control: 8px;
+
+  /* Type */
+  --font-sans: "Instrument Sans", sans-serif;
+  --font-serif: "Instrument Serif", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --text-label: 12px;
+  --text-card: 13px;
+  --text-body: 14px;
+  --text-panel-title: 16px;
+  --text-page-title: 22px;
+  --text-figure: 30px;
+  --text-greeting: 36px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  background: var(--color-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.page-title {
+  margin: 0;
+  font-size: var(--text-page-title);
+  font-weight: 600;
+}
