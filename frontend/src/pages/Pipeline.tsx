@@ -544,7 +544,7 @@ export function Pipeline() {
           <input
             type="search"
             className="pipeline__search"
-            placeholder="Search"
+            placeholder="Search deals"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             aria-label="Search"
@@ -710,9 +710,12 @@ export function Pipeline() {
           gap: var(--space-3);
         }
         .pipeline__open-chip {
-          font-size: var(--text-label);
-          color: var(--color-muted);
-          font-weight: 600;
+          background: var(--color-panel);
+          border-radius: 999px;
+          padding: 4px 12px;
+          font-size: var(--text-card);
+          font-weight: 500;
+          color: var(--color-ink);
         }
         .pipeline__actions {
           display: flex;
@@ -890,9 +893,10 @@ export function Pipeline() {
         .deal-card__name {
           font-size: var(--text-card);
           font-weight: 600;
-          white-space: nowrap;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
           overflow: hidden;
-          text-overflow: ellipsis;
         }
         .deal-card__org {
           font-size: var(--text-label);
@@ -931,7 +935,8 @@ export function Pipeline() {
         .btn--primary {
           background: var(--color-sea);
           color: var(--color-ink);
-          font-weight: 500;
+          font-weight: 600;
+          padding: var(--space-2) 14px;
         }
       `}</style>
     </div>

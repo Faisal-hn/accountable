@@ -13,7 +13,7 @@ Useful halves for tests or separate terminals:
 - `npm run dev:api` — FastAPI only
 - `npm run dev:web` — Vite only (proxies `/api` to the API)
 - `npm run seed` — wipe and reload sample data (stop `npm run dev` first if the DB is locked)
-- `npm test` — pytest, then Vitest, then Playwright
+- `npm test` — pytest, then Vitest, then Playwright (exits non-zero if any fail; see `AGENTS.md`)
 
 ## Progress
 
@@ -29,3 +29,5 @@ Useful halves for tests or separate terminals:
 ## Finished pass
 
 Founder browser pass on a seeded DB (`ACCOUNTABLE_TODAY=2026-06-15`): dashboard (figures, revenue line, deals bars, funnel, mark follow-up done), pipeline board, deals (search, open record, log activity), contacts (sort, create, search, delete), organizations (edit). Console was clean (no app errors). Drag across columns covered by Proof `e2e/pipeline.spec.ts` in the same green `npm test` run.
+
+Dashboard and pipeline visuals aligned to mockup 2 (Rail): open-count chip, Search deals placeholder, stage pill/button weight, nav spacing, circular activity icons, tinted rail rows, who+when on one line. Comparison shots in `compare/`.

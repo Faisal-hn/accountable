@@ -13,6 +13,7 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${webPort}`,
     channel: "chrome",
+    timezoneId: "UTC",
     trace: "on-first-retry",
   },
   webServer: [

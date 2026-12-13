@@ -78,13 +78,12 @@ export function Shell() {
           padding: var(--space-5) var(--space-3);
           display: flex;
           flex-direction: column;
-          gap: var(--space-5);
         }
         .shell__wordmark {
-          font-size: var(--text-page-title);
+          font-size: 18px;
           font-weight: 600;
           color: var(--color-ink);
-          padding: 0 var(--space-2);
+          padding: var(--space-2) var(--space-3) var(--space-5);
         }
         .shell__links {
           display: flex;
@@ -94,12 +93,13 @@ export function Shell() {
         .shell__link {
           display: flex;
           align-items: center;
-          gap: var(--space-2);
-          padding: var(--space-2) var(--space-3);
+          gap: var(--space-3);
+          padding: 10px var(--space-3);
           border-radius: var(--radius-control);
           color: var(--color-ink);
           text-decoration: none;
           font-size: var(--text-body);
+          font-weight: 500;
         }
         .shell__link:hover {
           background: var(--color-mist);

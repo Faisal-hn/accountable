@@ -444,13 +444,16 @@ export function Dashboard() {
                         <p className="dashboard__recent-desc">
                           {entry.description}
                         </p>
-                        {link ? (
-                          <Link className="link" to={link.to}>
-                            {link.label}
-                          </Link>
-                        ) : null}
-                        <p className="dashboard__recent-when mono">
-                          {formatDateTime(entry.at)}
+                        <p className="dashboard__recent-when">
+                          {link ? (
+                            <Link className="link" to={link.to}>
+                              {link.label}
+                            </Link>
+                          ) : null}
+                          {link ? " " : null}
+                          <span className="mono">
+                            {formatDateTime(entry.at)}
+                          </span>
                         </p>
                       </div>
                     </li>
@@ -516,7 +519,7 @@ export function Dashboard() {
         }
         .dashboard__split {
           display: grid;
-          grid-template-columns: 2fr 1fr;
+          grid-template-columns: 1.7fr 0.85fr;
           gap: var(--space-4);
           align-items: start;
         }
@@ -610,10 +613,10 @@ export function Dashboard() {
           gap: var(--space-4);
         }
         .dashboard__group-label {
-          margin: 0 0 var(--space-2);
-          font-size: var(--text-label);
+          margin: 4px 0 8px;
+          font-size: 13px;
           font-weight: 600;
-          color: var(--color-muted);
+          color: var(--color-ink);
         }
         .dashboard__group-label--overdue {
           color: var(--color-raspberry-text);
@@ -624,17 +627,34 @@ export function Dashboard() {
           padding: 0;
           display: flex;
           flex-direction: column;
-          gap: var(--space-3);
+          gap: 0;
+        }
+        .dashboard__follow-row,
+        .dashboard__recent-item {
+          display: grid;
+          gap: 8px 12px;
+          align-items: start;
+          padding: 8px;
+          border-radius: var(--radius-card);
         }
         .dashboard__follow-row {
-          display: flex;
-          gap: var(--space-2);
-          align-items: flex-start;
+          grid-template-columns: 16px 1fr;
+        }
+        .dashboard__follow-row:nth-child(even),
+        .dashboard__recent-item:nth-child(even) {
+          background: var(--color-tint);
+        }
+        .dashboard__check {
+          width: 16px;
+          height: 16px;
+          margin: 2px 0 0;
+          accent-color: var(--color-sea);
+          cursor: pointer;
         }
         .dashboard__follow-body {
           display: flex;
           flex-direction: column;
-          gap: var(--space-1);
+          gap: 2px;
           min-width: 0;
         }
         .dashboard__follow-desc {
@@ -648,26 +668,25 @@ export function Dashboard() {
         }
         .dashboard__follow-meta--late {
           color: var(--color-raspberry-text);
+          font-weight: 600;
         }
         .dashboard__recent-item {
-          display: flex;
-          gap: var(--space-3);
-          align-items: flex-start;
+          grid-template-columns: 28px 1fr;
         }
         .dashboard__recent-icon {
           flex-shrink: 0;
           width: 28px;
           height: 28px;
-          border-radius: var(--radius-control);
-          background: var(--color-well);
+          border-radius: 999px;
+          background: var(--color-mist);
           color: var(--color-ink);
           display: inline-flex;
           align-items: center;
           justify-content: center;
         }
         .dashboard__recent-icon--stage {
-          background: color-mix(in srgb, var(--color-sea) 22%, white);
-          color: var(--color-sea-text);
+          background: color-mix(in srgb, var(--color-sea) 28%, transparent);
+          color: var(--color-ink);
         }
         .dashboard__recent-body {
           display: flex;
@@ -739,6 +758,7 @@ function FollowUpRow({
     <li className="dashboard__follow-row">
       <input
         type="checkbox"
+        className="dashboard__check"
         onChange={onDone}
         aria-label={`Mark follow-up done: ${item.description}`}
       />
@@ -756,7 +776,7 @@ function FollowUpRow({
           <span
             className={
               item.overdue
-                ? "mono dashboard__follow-meta--late"
+                ? "dashboard__follow-meta--late"
                 : "mono"
             }
           >

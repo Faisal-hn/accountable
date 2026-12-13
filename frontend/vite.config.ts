@@ -11,6 +11,7 @@ export default defineConfig({
     host: "127.0.0.1",
     port,
     strictPort: true,
+    open: "/",
     proxy: {
       "/api": {
         target: apiOrigin,
