@@ -105,7 +105,7 @@ function FigurePanel({
 }
 
 function RevenueChart({ data }: { data: DashboardPayload["revenue_by_month"] }) {
-  const hasWins = data.some((row) => row.value > 0);
+  const hasWins = (data ?? []).some((row) => row.value > 0);
   if (!hasWins) {
     return <p className="dashboard__empty">No deals won in the last 12 months.</p>;
   }
@@ -161,7 +161,7 @@ function RevenueChart({ data }: { data: DashboardPayload["revenue_by_month"] }) 
 }
 
 function DealsChart({ data }: { data: DashboardPayload["deals_by_month"] }) {
-  const hasWins = data.some((row) => row.count > 0);
+  const hasWins = (data ?? []).some((row) => row.count > 0);
   if (!hasWins) {
     return <p className="dashboard__empty">No deals won in the last 12 months.</p>;
   }
@@ -206,8 +206,9 @@ function DealsChart({ data }: { data: DashboardPayload["deals_by_month"] }) {
 }
 
 function Funnel({ stages }: { stages: FunnelStage[] }) {
-  const maxValue = Math.max(0, ...stages.map((s) => s.value));
-  const empty = stages.every((s) => s.count === 0);
+  const rows = stages ?? [];
+  const maxValue = Math.max(0, ...rows.map((s) => s.value));
+  const empty = rows.length === 0 || rows.every((s) => s.count === 0);
   return (
     <section
       className="dashboard__panel"
@@ -221,7 +222,7 @@ function Funnel({ stages }: { stages: FunnelStage[] }) {
         <p className="dashboard__empty">No open deals.</p>
       ) : (
         <div className="dashboard__funnel">
-          {stages.map((row) => {
+          {rows.map((row) => {
             const widthPct =
               maxValue > 0 ? Math.max(2, (row.value / maxValue) * 100) : 0;
             const color = FUNNEL_COLORS[row.stage] ?? MIDNIGHT;

@@ -77,6 +77,11 @@ export async function apiFetch<T>(
     throw new ApiError(message, { status: response.status, fields });
   }
 
+  // Vite SPA fallback can return HTML 200 when the /api proxy is down.
+  if (typeof data === "string") {
+    throw new ApiError("Can't reach Accountable.", { offline: true });
+  }
+
   return data as T;
 }
 

@@ -12,6 +12,10 @@ export default defineConfig({
     port,
     strictPort: true,
     open: "/",
+    // Fonts live in the workspace root node_modules (hoisted), not frontend/.
+    fs: {
+      allow: [".."],
+    },
     proxy: {
       "/api": {
         target: apiOrigin,
