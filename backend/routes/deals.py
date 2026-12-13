@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException
 
 from backend.activities import DealNotFound as TimelineDealNotFound
 from backend.activities import deal_timeline
@@ -20,6 +20,7 @@ from backend.deals import (
     move_deal,
     update_deal,
 )
+from backend.payloads import DealCreate, DealMove, DealUpdate
 
 router = APIRouter(prefix="/deals", tags=["deals"])
 
@@ -86,54 +87,48 @@ def get_timeline(deal_id: int) -> list[dict]:
 
 
 @router.post("")
-async def post_one(request: Request) -> dict:
-    raw = await request.json()
-    if not isinstance(raw, dict):
-        raise HTTPException(status_code=422, detail={"body": "Expected a JSON object"})
+def post_one(body: DealCreate) -> dict:
     try:
         kwargs: dict[str, Any] = {
-            "name": raw.get("name"),
-            "organization_id": raw.get("organization_id"),
-            "value": raw.get("value"),
+            "name": body.name,
+            "organization_id": body.organization_id,
+            "value": body.value,
         }
-        if "main_contact_id" in raw:
+        if "main_contact_id" in body.model_fields_set:
             kwargs["main_contact_id"] = _optional_int(
-                raw.get("main_contact_id"), "main_contact_id"
+                body.main_contact_id, "main_contact_id"
             )
-        if "stage" in raw:
-            kwargs["stage"] = raw.get("stage")
-        if "probability" in raw:
-            kwargs["probability"] = raw.get("probability")
-        if "close_date" in raw:
-            kwargs["close_date"] = raw.get("close_date")
+        if "stage" in body.model_fields_set:
+            kwargs["stage"] = body.stage
+        if "probability" in body.model_fields_set:
+            kwargs["probability"] = body.probability
+        if "close_date" in body.model_fields_set:
+            kwargs["close_date"] = body.close_date
         return _serialize(create_deal(get_engine(), **kwargs))
     except DealError as exc:
         raise _validation(exc) from None
 
 
 @router.patch("/{deal_id}")
-async def patch_one(deal_id: int, request: Request) -> dict:
-    raw = await request.json()
-    if not isinstance(raw, dict):
-        raise HTTPException(status_code=422, detail={"body": "Expected a JSON object"})
+def patch_one(deal_id: int, body: DealUpdate) -> dict:
     kwargs: dict[str, Any] = {}
     try:
-        if "name" in raw:
-            kwargs["name"] = raw["name"]
-        if "organization_id" in raw:
-            kwargs["organization_id"] = raw["organization_id"]
-        if "main_contact_id" in raw:
+        if "name" in body.model_fields_set:
+            kwargs["name"] = body.name
+        if "organization_id" in body.model_fields_set:
+            kwargs["organization_id"] = body.organization_id
+        if "main_contact_id" in body.model_fields_set:
             kwargs["main_contact_id"] = _optional_int(
-                raw.get("main_contact_id"), "main_contact_id"
+                body.main_contact_id, "main_contact_id"
             )
-        if "stage" in raw:
-            kwargs["stage"] = raw["stage"]
-        if "value" in raw:
-            kwargs["value"] = raw["value"]
-        if "probability" in raw:
-            kwargs["probability"] = raw["probability"]
-        if "close_date" in raw:
-            kwargs["close_date"] = raw["close_date"]
+        if "stage" in body.model_fields_set:
+            kwargs["stage"] = body.stage
+        if "value" in body.model_fields_set:
+            kwargs["value"] = body.value
+        if "probability" in body.model_fields_set:
+            kwargs["probability"] = body.probability
+        if "close_date" in body.model_fields_set:
+            kwargs["close_date"] = body.close_date
         return _serialize(update_deal(get_engine(), deal_id, **kwargs))
     except DealNotFound:
         raise _not_found() from None
@@ -142,17 +137,14 @@ async def patch_one(deal_id: int, request: Request) -> dict:
 
 
 @router.post("/{deal_id}/move")
-async def post_move(deal_id: int, request: Request) -> dict:
-    raw = await request.json()
-    if not isinstance(raw, dict):
-        raise HTTPException(status_code=422, detail={"body": "Expected a JSON object"})
+def post_move(deal_id: int, body: DealMove) -> dict:
     try:
         return _serialize(
             move_deal(
                 get_engine(),
                 deal_id,
-                stage=raw.get("stage"),
-                index=raw.get("index"),
+                stage=body.stage,
+                index=body.index,
             )
         )
     except DealNotFound:

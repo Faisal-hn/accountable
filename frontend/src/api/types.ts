@@ -252,3 +252,8 @@ export type DashboardPayload = {
   follow_ups: FollowUpItem[];
   recent_activity: TimelineEntry[];
 };
+
+export type MetaPayload = {
+  today: string;
+  stages: { name: string; probability: number }[];
+};

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, HTTPException, Query
 
 from backend.activities import ContactNotFound as TimelineContactNotFound
 from backend.activities import contact_timeline
@@ -19,6 +19,7 @@ from backend.contacts import (
     update_contact,
 )
 from backend.db import get_engine
+from backend.payloads import ContactCreate, ContactUpdate
 
 router = APIRouter(prefix="/contacts", tags=["contacts"])
 
@@ -84,51 +85,45 @@ def get_timeline(contact_id: int) -> list[dict]:
 
 
 @router.post("")
-async def post_one(request: Request) -> dict:
-    raw = await request.json()
-    if not isinstance(raw, dict):
-        raise HTTPException(status_code=422, detail={"body": "Expected a JSON object"})
+def post_one(body: ContactCreate) -> dict:
     try:
         organization_id = None
-        if "organization_id" in raw:
-            organization_id = _optional_int(raw.get("organization_id"), "organization_id")
+        if "organization_id" in body.model_fields_set:
+            organization_id = _optional_int(body.organization_id, "organization_id")
         kwargs: dict[str, Any] = {
-            "name": raw.get("name"),
-            "email": raw.get("email"),
-            "phone": raw.get("phone"),
-            "job_title": raw.get("job_title"),
+            "name": body.name,
+            "email": body.email,
+            "phone": body.phone,
+            "job_title": body.job_title,
             "organization_id": organization_id,
         }
-        if "status" in raw:
-            kwargs["status"] = raw.get("status")
+        if "status" in body.model_fields_set:
+            kwargs["status"] = body.status
         return _serialize(create_contact(get_engine(), **kwargs))
     except ContactError as exc:
         raise _validation(exc) from None
 
 
 @router.patch("/{contact_id}")
-async def patch_one(contact_id: int, request: Request) -> dict:
-    raw = await request.json()
-    if not isinstance(raw, dict):
-        raise HTTPException(status_code=422, detail={"body": "Expected a JSON object"})
+def patch_one(contact_id: int, body: ContactUpdate) -> dict:
     kwargs: dict[str, Any] = {}
-    if "name" in raw:
-        kwargs["name"] = raw["name"]
-    if "email" in raw:
-        kwargs["email"] = raw["email"]
-    if "phone" in raw:
-        kwargs["phone"] = raw["phone"]
-    if "job_title" in raw:
-        kwargs["job_title"] = raw["job_title"]
-    if "organization_id" in raw:
+    if "name" in body.model_fields_set:
+        kwargs["name"] = body.name
+    if "email" in body.model_fields_set:
+        kwargs["email"] = body.email
+    if "phone" in body.model_fields_set:
+        kwargs["phone"] = body.phone
+    if "job_title" in body.model_fields_set:
+        kwargs["job_title"] = body.job_title
+    if "organization_id" in body.model_fields_set:
         try:
             kwargs["organization_id"] = _optional_int(
-                raw.get("organization_id"), "organization_id"
+                body.organization_id, "organization_id"
             )
         except ContactError as exc:
             raise _validation(exc) from None
-    if "status" in raw:
-        kwargs["status"] = raw["status"]
+    if "status" in body.model_fields_set:
+        kwargs["status"] = body.status
     try:
         return _serialize(update_contact(get_engine(), contact_id, **kwargs))
     except ContactNotFound:

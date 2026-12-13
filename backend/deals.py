@@ -13,6 +13,7 @@ from backend.schema import activities, contacts, deals, organizations, stage_cha
 from backend.stages import (
     OPEN_STAGES,
     STAGES,
+    apply_closed_stage_rules,
     change_stage,
     days_late,
     expected_revenue,
@@ -241,8 +242,8 @@ def create_deal(
     override = _normalize_probability(probability)
 
     if clean_stage in ("Won", "Lost"):
+        # Fixed probabilities; ignore override. Close date / contact rules below.
         clean_probability = usual_probability(clean_stage)
-        # Fixed probabilities; ignore override. Close date left as provided.
     elif override is not None:
         clean_probability = override
     else:
@@ -252,6 +253,15 @@ def create_deal(
     with engine.begin() as conn:
         clean_org_id = _require_organization_id(conn, organization_id)
         clean_contact_id = _normalize_main_contact_id(conn, main_contact_id)
+        if clean_stage in ("Won", "Lost"):
+            # Same win/loss side effects as change_stage; no stage_changes row.
+            closed = apply_closed_stage_rules(
+                conn,
+                stage=clean_stage,
+                main_contact_id=clean_contact_id,
+            )
+            clean_probability = closed["probability"]
+            clean_close = closed["close_date"]
         _shift_positions_down(conn, clean_stage)
         result = conn.execute(
             deals.insert().values(

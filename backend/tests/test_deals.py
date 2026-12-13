@@ -355,6 +355,65 @@ def test_mark_lost_does_not_change_the_contact(client: TestClient) -> None:
     assert contact["status"] == "Qualified"
 
 
+def test_create_at_won_sets_close_date_and_promotes_contact(client: TestClient) -> None:
+    """Column-add into Won applies the same close-date and Customer rules as move."""
+    org_id = _insert_org()
+    contact_id = _insert_contact(
+        name="Jordan Lee", organization_id=org_id, status="Lead"
+    )
+
+    created = client.post(
+        "/api/deals",
+        json={
+            "name": "Created won",
+            "organization_id": org_id,
+            "main_contact_id": contact_id,
+            "value": 5000,
+            "stage": "Won",
+            "close_date": "2026-01-01",
+            "probability": 55,
+        },
+    )
+    assert created.status_code == 200
+    body = created.json()
+    assert body["stage"] == "Won"
+    assert body["probability"] == 100
+    assert body["close_date"] == "2026-06-15"
+    assert _stage_change_count(body["id"]) == 0
+
+    contact = client.get(f"/api/contacts/{contact_id}").json()
+    assert contact["status"] == "Customer"
+
+
+def test_create_at_lost_sets_close_date_without_stage_change(
+    client: TestClient,
+) -> None:
+    org_id = _insert_org()
+    contact_id = _insert_contact(
+        name="Casey Ng", organization_id=org_id, status="Qualified"
+    )
+
+    created = client.post(
+        "/api/deals",
+        json={
+            "name": "Created lost",
+            "organization_id": org_id,
+            "main_contact_id": contact_id,
+            "value": 3000,
+            "stage": "Lost",
+        },
+    )
+    assert created.status_code == 200
+    body = created.json()
+    assert body["stage"] == "Lost"
+    assert body["probability"] == 0
+    assert body["close_date"] == "2026-06-15"
+    assert _stage_change_count(body["id"]) == 0
+
+    contact = client.get(f"/api/contacts/{contact_id}").json()
+    assert contact["status"] == "Qualified"
+
+
 def test_reopen_keeps_the_close_date_and_the_status(client: TestClient) -> None:
     org_id = _insert_org()
     contact_id = _insert_contact(

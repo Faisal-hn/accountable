@@ -30,4 +30,22 @@ Useful halves for tests or separate terminals:
 
 Founder browser pass on a seeded DB (`ACCOUNTABLE_TODAY=2026-06-15`): dashboard (figures, revenue line, deals bars, funnel, mark follow-up done), pipeline board, deals (search, open record, log activity), contacts (sort, create, search, delete), organizations (edit). Console was clean (no app errors). Drag across columns covered by Proof `e2e/pipeline.spec.ts` in the same green `npm test` run.
 
-Dashboard and pipeline visuals aligned to mockup 2 (Rail): open-count chip, Search deals placeholder, stage pill/button weight, nav spacing, circular activity icons, tinted rail rows, who+when on one line. Comparison shots in `compare/`.
+Dashboard and pipeline visuals aligned to mockup 2 (Rail): open-count chip, Search deals placeholder, stage pill/button weight, nav spacing, circular activity icons, tinted rail rows, who+when on one line. Comparison shots in `compare/` (intentional Phase 8 visual QA; not listed in `docs/plan.md`’s file table).
+
+## Review findings (`mvp` vs `main`, per `docs/REVIEW.md`)
+
+Recorded from the branch review (style skipped). Fix status below.
+
+### Important
+
+1. **Won/Lost create skipped win/loss side effects** — `create_deal` into Won/Lost forced probability only; it did not set close date to today or promote a Lead/Qualified main contact to Customer (moves via `change_stage` did). Dashboard revenue needs a Won close date. **Fixed:** `apply_closed_stage_rules` shared by create and `change_stage`; pytest `test_create_at_won_*` / `test_create_at_lost_*`.
+
+### Nits
+
+1. **Optimistic move to Won/Lost omitted `close_date`** — board briefly showed the old expected date. **Fixed:** optimistic path sets close date from `/api/meta` today.
+2. **`compare/` outside plan file list** — kept on purpose for mockup alignment shots; noted above.
+3. **Pydantic listed but unused in routes** — routes used raw `request.json()`. **Fixed:** `backend/payloads.py` bodies on write routes; business field checks stay in modules.
+
+### Re-test
+
+`npm test` green after fixes: 50 pytest, 12 Vitest, 15 Playwright. (First e2e run hit empty follow-ups from a dirty reused `/tmp` e2e DB; cleared DB and ports 8010/5174, then full suite passed.)

@@ -42,6 +42,7 @@ export type DealLike = {
   stage: string;
   value: number;
   probability: number;
+  close_date?: string | null;
 };
 
 export type ColumnTotals = {
@@ -86,18 +87,24 @@ export function optimisticTotals(deals: DealLike[]): PipelineTotals {
 /**
  * Apply a stage change locally: replace hand-set probability with the usual
  * value for the destination stage (board/deal-page moves pass no override).
+ * Won/Lost also set ``close_date`` to ``asOf`` (app today from ``/api/meta``).
  */
 export function applyOptimisticStageChange<T extends DealLike>(
   deals: T[],
   dealId: number,
   newStage: Stage,
+  asOf?: string,
 ): T[] {
   return deals.map((deal) => {
     if (deal.id !== dealId) return deal;
-    return {
+    const next: T = {
       ...deal,
       stage: newStage,
       probability: usualProbability(newStage),
     };
+    if ((newStage === "Won" || newStage === "Lost") && asOf) {
+      return { ...next, close_date: asOf };
+    }
+    return next;
   });
 }

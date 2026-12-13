@@ -181,3 +181,7 @@ export const activitiesApi = {
 export const dashboardApi = {
   get: () => apiFetch<import("./types").DashboardPayload>("/api/dashboard"),
 };
+
+export const metaApi = {
+  get: () => apiFetch<import("./types").MetaPayload>("/api/meta"),
+};

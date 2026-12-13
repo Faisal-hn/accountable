@@ -35,6 +35,7 @@ import {
   ApiError,
   contactsApi,
   dealsApi,
+  metaApi,
   organizationsApi,
 } from "../api/client";
 import type { DealListItem, DealStage } from "../api/types";
@@ -126,23 +127,25 @@ function applyOptimisticMove(
   dealId: number,
   newStage: Stage,
   index: number,
+  asOf?: string,
 ): DealListItem[] {
   const current = deals.find((d) => d.id === dealId);
   if (!current) return deals;
 
   let nextDeals = deals;
   if (current.stage !== newStage) {
-    nextDeals = applyOptimisticStageChange(deals, dealId, newStage).map(
+    nextDeals = applyOptimisticStageChange(deals, dealId, newStage, asOf).map(
       (deal) => {
         if (deal.id !== dealId) return deal;
         const probability = usualProbability(newStage);
+        const closed = newStage === "Won" || newStage === "Lost";
         return {
           ...deal,
           probability,
           expected_revenue: expectedRevenue(deal.value, probability),
           probability_set_by_hand: false,
-          days_late:
-            newStage === "Won" || newStage === "Lost" ? null : deal.days_late,
+          days_late: closed ? null : deal.days_late,
+          close_date: closed && asOf ? asOf : deal.close_date,
         };
       },
     );
@@ -210,6 +213,11 @@ export function Pipeline() {
   const listQuery = useQuery({
     queryKey: ["deals"],
     queryFn: dealsApi.list,
+  });
+
+  const metaQuery = useQuery({
+    queryKey: ["meta"],
+    queryFn: metaApi.get,
   });
 
   const orgsQuery = useQuery({
@@ -432,7 +440,8 @@ export function Pipeline() {
 
   function finishMove(dealId: number, stage: Stage, index: number) {
     const before = localDealsRef.current;
-    const optimistic = applyOptimisticMove(before, dealId, stage, index);
+    const asOf = metaQuery.data?.today;
+    const optimistic = applyOptimisticMove(before, dealId, stage, index, asOf);
     setLocalDeals(optimistic);
     setColumns(groupByStage(optimistic));
     setSnapshot(snapshotFromDeals(optimistic));

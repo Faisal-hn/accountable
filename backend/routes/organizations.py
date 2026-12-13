@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException
 
 from backend.db import get_engine
 from backend.organizations import (
@@ -17,6 +17,7 @@ from backend.organizations import (
     list_organizations,
     update_organization,
 )
+from backend.payloads import OrganizationCreate, OrganizationUpdate
 
 router = APIRouter(prefix="/organizations", tags=["organizations"])
 
@@ -59,18 +60,15 @@ def get_one(organization_id: int) -> dict:
 
 
 @router.post("")
-async def post_one(request: Request) -> dict:
-    raw = await request.json()
-    if not isinstance(raw, dict):
-        raise HTTPException(status_code=422, detail={"body": "Expected a JSON object"})
+def post_one(body: OrganizationCreate) -> dict:
     try:
         return _serialize(
             create_organization(
                 get_engine(),
-                name=raw.get("name"),
-                website=raw.get("website"),
-                industry=raw.get("industry"),
-                notes=raw.get("notes"),
+                name=body.name,
+                website=body.website,
+                industry=body.industry,
+                notes=body.notes,
             )
         )
     except OrganizationError as exc:
@@ -78,19 +76,16 @@ async def post_one(request: Request) -> dict:
 
 
 @router.patch("/{organization_id}")
-async def patch_one(organization_id: int, request: Request) -> dict:
-    raw = await request.json()
-    if not isinstance(raw, dict):
-        raise HTTPException(status_code=422, detail={"body": "Expected a JSON object"})
+def patch_one(organization_id: int, body: OrganizationUpdate) -> dict:
     kwargs: dict[str, Any] = {}
-    if "name" in raw:
-        kwargs["name"] = raw["name"]
-    if "website" in raw:
-        kwargs["website"] = raw["website"]
-    if "industry" in raw:
-        kwargs["industry"] = raw["industry"]
-    if "notes" in raw:
-        kwargs["notes"] = raw["notes"]
+    if "name" in body.model_fields_set:
+        kwargs["name"] = body.name
+    if "website" in body.model_fields_set:
+        kwargs["website"] = body.website
+    if "industry" in body.model_fields_set:
+        kwargs["industry"] = body.industry
+    if "notes" in body.model_fields_set:
+        kwargs["notes"] = body.notes
     try:
         return _serialize(update_organization(get_engine(), organization_id, **kwargs))
     except OrganizationNotFound:

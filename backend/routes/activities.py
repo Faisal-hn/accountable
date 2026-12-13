@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException
 
 from backend.activities import (
     ActivityError,
@@ -14,6 +14,7 @@ from backend.activities import (
     update_activity,
 )
 from backend.db import get_engine
+from backend.payloads import ActivityCreate, ActivityUpdate
 
 router = APIRouter(prefix="/activities", tags=["activities"])
 
@@ -45,27 +46,24 @@ def _optional_int(raw: Any, field: str) -> int | None:
 
 
 @router.post("")
-async def post_one(request: Request) -> dict:
-    raw = await request.json()
-    if not isinstance(raw, dict):
-        raise HTTPException(status_code=422, detail={"body": "Expected a JSON object"})
+def post_one(body: ActivityCreate) -> dict:
     try:
         kwargs: dict[str, Any] = {
-            "description": raw.get("description"),
-            "occurred_at": raw.get("occurred_at"),
+            "description": body.description,
+            "occurred_at": body.occurred_at,
         }
-        if "type" in raw:
-            kwargs["type"] = raw.get("type")
-        if "follow_up_date" in raw:
-            kwargs["follow_up_date"] = raw.get("follow_up_date")
-        if "follow_up_done" in raw:
-            kwargs["follow_up_done"] = raw.get("follow_up_done")
-        if "contact_id" in raw:
-            kwargs["contact_id"] = _optional_int(raw.get("contact_id"), "contact_id")
-        if "deal_id" in raw:
-            kwargs["deal_id"] = _optional_int(raw.get("deal_id"), "deal_id")
+        if "type" in body.model_fields_set:
+            kwargs["type"] = body.type
+        if "follow_up_date" in body.model_fields_set:
+            kwargs["follow_up_date"] = body.follow_up_date
+        if "follow_up_done" in body.model_fields_set:
+            kwargs["follow_up_done"] = body.follow_up_done
+        if "contact_id" in body.model_fields_set:
+            kwargs["contact_id"] = _optional_int(body.contact_id, "contact_id")
+        if "deal_id" in body.model_fields_set:
+            kwargs["deal_id"] = _optional_int(body.deal_id, "deal_id")
         # Neither parent key present still means neither parent
-        if "contact_id" not in raw and "deal_id" not in raw:
+        if "contact_id" not in body.model_fields_set and "deal_id" not in body.model_fields_set:
             kwargs["contact_id"] = None
             kwargs["deal_id"] = None
         return _serialize(create_activity(get_engine(), **kwargs))
@@ -74,26 +72,23 @@ async def post_one(request: Request) -> dict:
 
 
 @router.patch("/{activity_id}")
-async def patch_one(activity_id: int, request: Request) -> dict:
-    raw = await request.json()
-    if not isinstance(raw, dict):
-        raise HTTPException(status_code=422, detail={"body": "Expected a JSON object"})
+def patch_one(activity_id: int, body: ActivityUpdate) -> dict:
     kwargs: dict[str, Any] = {}
     try:
-        if "type" in raw:
-            kwargs["type"] = raw["type"]
-        if "description" in raw:
-            kwargs["description"] = raw["description"]
-        if "occurred_at" in raw:
-            kwargs["occurred_at"] = raw["occurred_at"]
-        if "follow_up_date" in raw:
-            kwargs["follow_up_date"] = raw["follow_up_date"]
-        if "follow_up_done" in raw:
-            kwargs["follow_up_done"] = raw["follow_up_done"]
-        if "contact_id" in raw:
-            kwargs["contact_id"] = _optional_int(raw.get("contact_id"), "contact_id")
-        if "deal_id" in raw:
-            kwargs["deal_id"] = _optional_int(raw.get("deal_id"), "deal_id")
+        if "type" in body.model_fields_set:
+            kwargs["type"] = body.type
+        if "description" in body.model_fields_set:
+            kwargs["description"] = body.description
+        if "occurred_at" in body.model_fields_set:
+            kwargs["occurred_at"] = body.occurred_at
+        if "follow_up_date" in body.model_fields_set:
+            kwargs["follow_up_date"] = body.follow_up_date
+        if "follow_up_done" in body.model_fields_set:
+            kwargs["follow_up_done"] = body.follow_up_done
+        if "contact_id" in body.model_fields_set:
+            kwargs["contact_id"] = _optional_int(body.contact_id, "contact_id")
+        if "deal_id" in body.model_fields_set:
+            kwargs["deal_id"] = _optional_int(body.deal_id, "deal_id")
         return _serialize(update_activity(get_engine(), activity_id, **kwargs))
     except ActivityNotFound:
         raise _not_found() from None

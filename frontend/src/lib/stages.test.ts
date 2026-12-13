@@ -32,6 +32,22 @@ describe("stages", () => {
     expect(totals.columns.Proposal.value).toBe(0);
   });
 
+  it("test_optimistic_won_sets_close_date", () => {
+    const deals = [
+      {
+        id: 1,
+        stage: "Negotiation",
+        value: 10000,
+        probability: 70,
+        close_date: "2026-07-01",
+      },
+    ];
+    const after = applyOptimisticStageChange(deals, 1, "Won", "2026-06-15");
+    expect(after[0]?.stage).toBe("Won");
+    expect(after[0]?.probability).toBe(100);
+    expect(after[0]?.close_date).toBe("2026-06-15");
+  });
+
   it("test_reorder_does_not_change_totals", () => {
     const deals = [
       { id: 1, stage: "New", value: 1000, probability: 10 },

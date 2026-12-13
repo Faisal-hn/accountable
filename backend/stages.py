@@ -57,6 +57,51 @@ def probability_set_by_hand(stage: str, probability: int) -> bool:
     return probability != USUAL_PROBABILITY[stage]
 
 
+def apply_closed_stage_rules(
+    conn: Connection,
+    *,
+    stage: str,
+    main_contact_id: int | None,
+) -> dict:
+    """Won/Lost probability, close date (today), and optional Customer promotion.
+
+    Used by ``change_stage`` and by ``create_deal`` when a deal starts closed.
+    Creating a deal must not write a ``stage_changes`` row; callers decide that.
+    """
+    if stage not in ("Won", "Lost"):
+        raise ValueError(f"apply_closed_stage_rules expects Won or Lost, got {stage}")
+
+    now = datetime.now(timezone.utc)
+    as_of = today()
+    contact_became_customer = False
+    contact_name: str | None = None
+    probability = USUAL_PROBABILITY[stage]
+    marked = "won" if stage == "Won" else "lost"
+
+    if main_contact_id is not None:
+        contact_row = conn.execute(
+            select(contacts).where(contacts.c.id == main_contact_id)
+        ).first()
+        if contact_row is not None:
+            contact = dict(contact_row._mapping)
+            contact_name = contact["name"]
+            if stage == "Won" and contact["status"] != "Customer":
+                conn.execute(
+                    contacts.update()
+                    .where(contacts.c.id == main_contact_id)
+                    .values(status="Customer", updated_at=now)
+                )
+                contact_became_customer = True
+
+    return {
+        "probability": probability,
+        "close_date": as_of,
+        "marked": marked,
+        "contact_became_customer": contact_became_customer,
+        "contact_name": contact_name,
+    }
+
+
 def change_stage(
     conn: Connection,
     deal_id: int,
@@ -80,42 +125,22 @@ def change_stage(
         raise ValueError(f"Unknown stage: {new_stage}")
 
     now = datetime.now(timezone.utc)
-    as_of = today()
     contact_became_customer = False
     contact_name: str | None = None
     marked: str | None = None
     close_date = deal["close_date"]
 
-    if new_stage == "Won":
-        probability = 100
-        close_date = as_of
-        marked = "won"
-        main_contact_id = deal["main_contact_id"]
-        if main_contact_id is not None:
-            contact_row = conn.execute(
-                select(contacts).where(contacts.c.id == main_contact_id)
-            ).first()
-            if contact_row is not None:
-                contact = dict(contact_row._mapping)
-                contact_name = contact["name"]
-                if contact["status"] != "Customer":
-                    conn.execute(
-                        contacts.update()
-                        .where(contacts.c.id == main_contact_id)
-                        .values(status="Customer", updated_at=now)
-                    )
-                    contact_became_customer = True
-    elif new_stage == "Lost":
-        probability = 0
-        close_date = as_of
-        marked = "lost"
-        main_contact_id = deal["main_contact_id"]
-        if main_contact_id is not None:
-            contact_row = conn.execute(
-                select(contacts).where(contacts.c.id == main_contact_id)
-            ).first()
-            if contact_row is not None:
-                contact_name = dict(contact_row._mapping)["name"]
+    if new_stage in ("Won", "Lost"):
+        closed = apply_closed_stage_rules(
+            conn,
+            stage=new_stage,
+            main_contact_id=deal["main_contact_id"],
+        )
+        probability = closed["probability"]
+        close_date = closed["close_date"]
+        marked = closed["marked"]
+        contact_became_customer = closed["contact_became_customer"]
+        contact_name = closed["contact_name"]
     else:
         # Open stage: override from edit form, else usual. Reopen keeps close_date.
         if probability_override is not None:
